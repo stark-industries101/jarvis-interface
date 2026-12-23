@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020812">
+<title>J.A.R.V.I.S.</title>
+<style>
+:root{color-scheme:dark;--cyan:#00d9ff;--blue:#087dff;--muted:#72b9d1}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#07345a 0,#04172c 35%,#01050c 76%);font-family:Arial,sans-serif;color:#d9faff}
+body:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#0a6b9630 50%,transparent 65%);animation:sweep 8s linear infinite;pointer-events:none}
+@keyframes sweep{0%{transform:translateX(-70%)}100%{transform:translateX(70%)}}
+main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 22px) 22px calc(env(safe-area-inset-bottom) + 22px);position:relative}
+header{width:100%;display:flex;justify-content:space-between;align-items:center;letter-spacing:4px;font-size:12px;color:#8bdcf2}
+header b{font-weight:500;color:#e4fbff}
+.status{font-size:10px;letter-spacing:2px;color:#56b8d5;margin-top:8px}
+.core-wrap{position:relative;width:min(78vw,360px);aspect-ratio:1;display:grid;place-items:center}
+.ring,.ring:before,.ring:after{position:absolute;border-radius:50%;inset:5%;border:1px solid #21d8ff75;box-shadow:0 0 18px #00bfff25,inset 0 0 18px #00bfff18}
+.ring:before,.ring:after{content:"";inset:9%;border-style:dashed;border-color:#65eaff8c;animation:spin 24s linear infinite}
+.ring:after{inset:18%;border-style:solid;border-color:#2b8fff99;animation:spin 15s linear infinite reverse}
+.ring.two{inset:0;border:1px dashed #45baff66;animation:spin 45s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orb{width:31%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 42% 38%,#fff 0 5%,#a7ffff 13%,#00dfff 30%,#0074d9 53%,#001d4a 75%);box-shadow:0 0 22px 10px #00d9ff99,0 0 75px 28px #007bff66,inset 0 0 20px #fff9;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.09);box-shadow:0 0 30px 14px #00d9ffbb,0 0 100px 36px #007bff88,inset 0 0 25px #fff}}
+h1{font-size:20px;letter-spacing:7px;font-weight:400;margin:0;text-shadow:0 0 12px #00bfff}
+.sub{font-size:10px;letter-spacing:3px;color:#63bcd8;margin-top:9px}
+.bottom{width:100%;display:flex;flex-direction:column;align-items:center;gap:16px}
+#response{min-height:42px;text-align:center;font-size:14px;line-height:1.5;color:#b8f5ff;max-width:320px}
+.controls{display:flex;align-items:center;gap:12px;width:100%;max-width:390px}
+button{border:1px solid #27cfff88;background:#05203acc;color:#c9faff;border-radius:30px;padding:13px 17px;font-size:12px;letter-spacing:1px}
+button.primary{flex:1;background:linear-gradient(90deg,#0065a9aa,#00315aaa);box-shadow:0 0 18px #00aaff33}
+footer{font-size:9px;letter-spacing:2px;color:#377b96}
+</style></head>
+<body><main>
+<header><b>STARK INDUSTRIES</b><span>◉ ONLINE</span></header>
+<div class="status">PERSONAL AI INTERFACE · MK VII</div>
+<div class="core-wrap"><div class="ring two"></div><div class="ring"></div><div class="orb"></div></div>
+<div style="text-align:center"><h1>J.A.R.V.I.S.</h1><div class="sub">JUST A RATHER VERY INTELLIGENT SYSTEM</div></div>
+<section class="bottom">
+<div id="response">Good evening. All systems are standing by.</div>
+<div class="controls"><button id="voice" class="primary">◉ &nbsp; ACTIVATE VOICE</button><button id="chat">CHATGPT ↗</button></div>
+<footer>VOICE INTERFACE · PROTOTYPE 01</footer>
+</section>
+</main>
+<script>
+const response=document.getElementById('response');
+document.getElementById('chat').onclick=()=>location.href='https://chatgpt.com/';
+document.getElementById('voice').onclick=()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){response.textContent='Voice recognition is not supported in this browser. Use the ChatGPT button for a live conversation.';return;}
+ const rec=new SR();rec.lang='en-US';rec.interimResults=false;
+ response.textContent='Listening. Go ahead.';
+ rec.onresult=e=>{const words=e.results[0][0].transcript;response.textContent='You said: “'+words+'”. Open ChatGPT to continue the conversation.';};
+ rec.onerror=()=>response.textContent='I could not hear that. Please try again or open ChatGPT.';
+ rec.onend=()=>{};
+ rec.start();
+};
+</script></body></html>
